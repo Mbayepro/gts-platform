@@ -1,1 +1,9 @@
+#configuration locale
 config.php
+
+#Dépendances composer
+/vendor/
+#logs
+*.log
+#Cache 
+cache/
