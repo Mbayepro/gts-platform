@@ -1,0 +1,626 @@
+/* ============================================================
+   GTS UI — VERSION LÉGÈRE + MODERNE (Bleu premium équilibré)
+   Palette :
+   --gts-blue:       #0d6efd;
+   --gts-blue-dark:  #0a3f9c;
+   --gts-blue-light: #3d8bfd;
+   --gts-yellow:     #f5c542;
+   --gts-gray:       #6c757d;
+   --gts-bg-light:   #f8f9fa;
+   --gts-white:      #ffffff;
+============================================================ */
+
+/* ============================================================
+   VARIABLES (PROPRE)
+============================================================ */
+:root {
+    --gts-blue: #0d6efd;
+    --gts-blue-dark: #0a3f9c;
+    --gts-blue-light: #3d8bfd;
+    --gts-yellow: #f5c542;
+
+    --gts-text: #212529;
+    --gts-text-muted: #6c757d;
+
+    --gts-bg-light: #f8f9fa;
+    --gts-white: #ffffff;
+    --gts-border: #e5e5e5;
+
+    --gts-radius: 14px;
+    --gts-shadow: 0 6px 22px rgba(0,0,0,0.06);
+}
+
+/* ============================================================
+   RESET GLOBAL
+============================================================ */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Urbanist', system-ui, sans-serif;
+    background: var(--gts-bg-light);
+    color: var(--gts-text);
+    margin: 0;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* ============================================================
+   TITRES & TEXTES
+============================================================ */
+h1, h2, h3, h4, h5 {
+    color: var(--gts-blue-dark);
+    font-weight: 700;
+}
+
+.section-title {
+    font-size: 2rem;
+    font-weight: 800;
+}
+
+.text-muted {
+    color: var(--gts-text-muted) !important;
+}
+
+/* ============================================================
+   NAVBAR (léger + moderne)
+============================================================ */
+.navbar {
+    background: #ffffff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    padding: 0.7rem 1rem;
+}
+
+.navbar-brand {
+    font-weight: 800;
+    color: var(--gts-blue-dark);
+}
+
+.nav-link {
+    font-weight: 600;
+    color: var(--gts-text-muted) !important;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--gts-blue) !important;
+}
+
+/* ============================================================
+   BOUTONS (léger)
+============================================================ */
+.btn {
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+}
+
+.btn-primary {
+    background: var(--gts-blue);
+    border-color: var(--gts-blue);
+}
+
+.btn-primary:hover {
+    background: var(--gts-blue-dark);
+}
+
+.btn-light {
+    border: 1px solid #e8e8e8;
+}
+
+.btn-outline-success {
+    border: 2px solid #28a745;
+    color: #28a745;
+}
+
+.btn-outline-success:hover {
+    background: #28a745;
+    color: #fff;
+}
+
+/* ============================================================
+   CARTES (léger + propre)
+============================================================ */
+.card {
+    border: 1px solid var(--gts-border);
+    border-radius: var(--gts-radius);
+    box-shadow: var(--gts-shadow);
+    transition: .2s;
+    background: var(--gts-white);
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 26px rgba(0,0,0,0.08);
+}
+
+.card-img-top {
+    height: 180px;
+    object-fit: cover;
+}
+
+/* ============================================================
+   BADGES
+============================================================ */
+.badge-niveau {
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: .75rem;
+    font-weight: 700;
+}
+
+.badge-seconde { background: var(--gts-blue); color: #fff; }
+.badge-premiere { background: var(--gts-yellow); color: #000; }
+.badge-terminale { background: var(--gts-blue-dark); color: #fff; }
+
+/* matière */
+.badge.bg-secondary {
+    background: #e8e8e8 !important;
+    color: #333 !important;
+}
+
+/* premium */
+.badge.bg-warning {
+    background: var(--gts-yellow) !important;
+    color: var(--gts-blue-dark) !important;
+}
+
+/* gratuit */
+.badge.bg-success {
+    background: #28a745 !important;
+    color: #fff !important;
+}
+
+/* ============================================================
+   SECTION À PROPOS — HERO PREMIUM
+============================================================ */
+.apropos-hero-premium {
+    background: linear-gradient(135deg, var(--gts-blue-dark), var(--gts-blue));
+    color: white;
+    padding-top: 4rem;
+    padding-bottom: 7rem;
+    position: relative;
+}
+
+.apropos-hero-panel {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    padding: 1.6rem;
+    border-radius: var(--gts-radius);
+    border: 1px solid rgba(255,255,255,0.25);
+}
+
+/* Waves */
+.apropos-hero-waves {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+}
+
+/* ============================================================
+   SECTION À PROPOS — CARDS
+============================================================ */
+.apropos-section {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.apropos-card {
+    background: var(--gts-white);
+    border: 1px solid var(--gts-border);
+    border-radius: var(--gts-radius);
+    padding: 1.6rem;
+    box-shadow: var(--gts-shadow);
+    transition: .2s;
+}
+
+.apropos-card:hover {
+    transform: translateY(-4px);
+}
+
+/* hex icons */
+.apropos-icon-hex {
+    width: 46px;
+    height: 46px;
+    clip-path: polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);
+    background: rgba(13,110,253,0.12);
+    color: var(--gts-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+}
+
+/* ============================================================
+   ÉQUIPE — PHOTOS DES PROFESSEURS
+============================================================ */
+.team-photo-wrapper {
+    border-radius: var(--gts-radius);
+    overflow: hidden;
+    box-shadow: var(--gts-shadow);
+}
+
+.team-photo {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+}
+
+/* ============================================================
+   TIMELINE
+============================================================ */
+.apropos-timeline {
+    position: relative;
+    padding-left: 24px;
+}
+
+.apropos-timeline::before {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(var(--gts-blue), var(--gts-blue-dark));
+}
+
+.apropos-timeline-item {
+    margin-bottom: 1.3rem;
+    position: relative;
+}
+
+.apropos-timeline-dot {
+    width: 12px;
+    height: 12px;
+    background: var(--gts-yellow);
+    border-radius: 50%;
+    position: absolute;
+    left: -1px;
+    top: 5px;
+}
+
+/* ============================================================
+   FOOTER
+============================================================ */
+.footer-main {
+    background: var(--gts-blue-dark);
+    padding: 2.5rem 0;
+    color: #fff;
+}
+
+.footer-main a {
+    color: #fff;
+    opacity: .85;
+}
+
+.footer-main a:hover {
+    opacity: 1;
+}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media(max-width: 768px){
+    .card-img-top { height: 150px; }
+    .team-photo { height: 200px; }
+}
+/* HERO CONTACT */
+.contact-hero {
+    padding: 4rem 0;
+    background: linear-gradient(135deg, var(--couleur-bleu), var(--couleur-bleu-clair));
+}
+
+/* Champs de formulaire modernisés */
+.gts-input {
+    border-radius: 12px;
+    border: 1px solid #dee2e6;
+    padding: 0.75rem 1rem;
+    transition: .2s ease;
+}
+
+.gts-input:focus {
+    border-color: var(--couleur-bleu);
+    box-shadow: 0 0 0 3px rgba(13,110,253,0.15);
+}
+
+/* Icônes infos */
+.contact-info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.contact-info-item i {
+    font-size: 1.5rem;
+    color: var(--couleur-bleu);
+}
+/* Bouton WhatsApp Contact */
+.btn-gts-whatsapp {
+    background-color: #25d366 !important;
+    border-color: #25d366 !important;
+    color: #fff !important;
+    font-weight: 700;
+    border-radius: 12px;
+    padding: 0.9rem 1.3rem;
+}
+
+.btn-gts-whatsapp:hover {
+    background-color: #1ca955 !important;
+    border-color: #1ca955 !important;
+}
+/* Bouton WhatsApp flottant */
+.whatsapp-float {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    width: 55px;
+    height: 55px;
+    background: #25D366;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.25);
+    z-index: 99999;
+    transition: transform .25s ease, background .25s ease;
+}
+
+.whatsapp-float:hover {
+    background: #1ebe5a;
+    transform: translateY(-4px);
+}
+
+
+/* ============================================================
+   MATIÈRES — Cartes modernes (3 matières)
+============================================================ */
+
+.matiere-card {
+    border-radius: 22px;
+    padding: 2.8rem;   /* plus grand */
+    text-align: center;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+}
+.matiere-card {
+    text-align: center;
+    background: var(--gts-white);
+    border: 1px solid var(--gts-border);
+    box-shadow: var(--gts-shadow);
+    transition: 0.25s ease;
+}
+
+.matiere-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 28px rgba(0,0,0,0.08);
+}
+
+.matiere-card img {
+    width: 100px;
+    height: 100px;
+    margin-bottom: 1.4rem;
+}
+
+
+/* 🔵 Mathématiques */
+.matiere-math {
+    background: linear-gradient(135deg, #0d6efd, #0a3f9c) !important;
+    color: white !important;
+}
+
+/* 🟣 Physique */
+.matiere-physique {
+    background: linear-gradient(135deg, #6d28d9, #8b5cf6) !important;
+    color: white !important;
+}
+
+/* 🟢 SVT */
+.matiere-svt {
+    background: linear-gradient(135deg, #22c55e, #15803d) !important;
+    color: white !important;
+}
+
+/* Bouton */
+.btn-matiere {
+    background: rgba(255,255,255,0.25) !important;
+    color: #fff !important;
+    border-radius: 12px;
+   padding: 0.9rem 1rem;
+font-size: 1.05rem;
+border-radius: 14px;
+
+    font-weight: 600;
+}
+
+.btn-matiere:hover {
+    background: rgba(255,255,255,0.35) !important;
+}
+.matiere-card h4 {
+    font-size: 1.4rem;
+    font-weight: 800;
+}
+/* ============================================================
+   MATIÈRES — Style similaire à la section Niveaux (cartes XL)
+============================================================ */
+
+.matiere-card {
+    border-radius: 26px;
+    padding: 3rem 2rem;
+    text-align: center;
+    background: var(--gts-white);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    transition: 0.3s ease;
+    border: none;
+}
+
+.matiere-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.12);
+}
+
+/* Icônes grandes comme les Niveaux */
+.matiere-card img {
+    width: 120px;
+    height: 120px;
+    margin-bottom: 1.5rem;
+}
+
+/* TITRES */
+.matiere-card h4 {
+    font-size: 1.45rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+}
+
+/* 🔵 Mathématiques (style premium bleu) */
+.matiere-math {
+    background: linear-gradient(135deg, #0d6efd, #0a3f9c) !important;
+    color: white !important;
+}
+
+/* 🟣 Physique-Chimie (violet premium) */
+.matiere-physique {
+    background: linear-gradient(135deg, #6d28d9, #8b5cf6) !important;
+    color: white !important;
+}
+
+/* 🟢 SVT (vert premium) */
+.matiere-svt {
+    background: linear-gradient(135deg, #22c55e, #15803d) !important;
+    color: white !important;
+}
+
+/* BOUTON style premium */
+.btn-matiere {
+    background: rgba(255,255,255,0.22) !important;
+    border: none !important;
+    padding: 1rem 1.2rem;
+    font-weight: 700;
+    border-radius: 14px;
+    color: #fff !important;
+    font-size: 1.1rem;
+    transition: 0.25s ease;
+}
+
+.btn-matiere:hover {
+    background: rgba(255,255,255,0.32) !important;
+}
+/* ============================================================
+   SECTION PREMIUM — ARRIÈRE-PLAN BLEU PREMIUM COHÉRENT GTS
+============================================================ */
+.section-premium-bg {
+    position: relative;
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+    background: linear-gradient(135deg, #0d6efd, #0a3f9c) !important; /* Dégradé bleu GTS */
+    overflow: hidden;
+    color: white; /* Très important pour lisibilité */
+}
+
+/* Halos modernes */
+.section-premium-bg::before,
+.section-premium-bg::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(70px);
+    opacity: 0.35;
+}
+
+.section-premium-bg::before {
+    width: 260px;
+    height: 260px;
+    background: #ffffff20; /* halo blanc subtil */
+    top: -40px;
+    left: -40px;
+}
+
+.section-premium-bg::after {
+    width: 300px;
+    height: 300px;
+    background: #22c55e25; /* halo vert GTS */
+    bottom: -60px;
+    right: -60px;
+}
+
+/* ====== GTS PREMIUM UI CARDS ====== */
+
+.cours-card {
+    overflow: hidden;
+    border-radius: 18px;
+    transition: transform .3s ease, box-shadow .3s ease, filter .3s ease;
+    background: #ffffff;
+}
+
+.cours-card img {
+    transition: transform .3s ease, filter .3s ease;
+    filter: drop-shadow(0 0 6px rgba(255,255,255,0.4));
+}
+
+.cours-card:hover {
+    transform: translateY(-6px) scale(1.03);
+    filter: brightness(1.08);
+}
+
+.cours-card:hover img {
+    transform: scale(1.08);
+    filter: drop-shadow(0 0 18px rgba(255,255,255,0.55));
+}
+
+.cours-card:hover .card-title {
+    text-shadow: 0 3px 12px rgba(0,0,0,0.35);
+}
+
+/* ====== BADGES MATIERE ====== */
+
+.badge-matiere {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: .6px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.badge-mathematiques {
+    background: linear-gradient(135deg, #2563eb, #1e3a8a);
+}
+
+.badge-physique {
+    background: linear-gradient(135deg, #7c3aed, #4c1d95);
+}
+
+.badge-svt {
+    background: linear-gradient(135deg, #059669, #065f46);
+}
+
+/* ====== BADGE PREMIUM ====== */
+
+.badge-premium {
+    background: linear-gradient(135deg, #facc15, #eab308);
+    color: #2c2c2c;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: .78rem;
+    font-weight: 700;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+/* ====== BADGE GRATUIT ====== */
+
+.badge-gratuit {
+    background: linear-gradient(135deg, #28a745, #1e7e34);
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: .78rem;
+    font-weight: 700;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}

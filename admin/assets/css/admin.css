@@ -1,0 +1,126 @@
+/* ---------------- GENERAL ---------------- */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden; /* empêche scroll du body */
+    font-family: 'Poppins', sans-serif;
+    background: #f5f7fa;
+}
+
+
+/* ---------------- SIDEBAR ---------------- */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 260px;
+    background: linear-gradient(180deg, #0066FF, #0052CC);
+    color: white;
+    overflow-y: auto; /* Scroll indépendant */
+    box-shadow: 2px 0 8px rgba(0,0,0,0.1);
+}
+
+.sidebar a {
+    color: rgba(255,255,255,.9);
+    display: block;
+    padding: 10px 20px;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.sidebar a:hover {
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+}
+
+
+/* ---------------- MAIN CONTENT ---------------- */
+.main-content {
+    margin-left: 260px;
+    height: 100vh;
+    overflow-y: auto; /* Scroll activé UNIQUEMENT ici */
+    overflow-x: hidden;
+    padding: 20px;
+    background: #f5f7fa;
+}
+
+
+/* Scrollbar stylée */
+.main-content::-webkit-scrollbar {
+    width: 8px;
+}
+.main-content::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 6px;
+}
+.main-content::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+
+/* ---------------- TOP BAR ---------------- */
+.top-bar {
+    height: 68px;
+    background: #fff;
+    border-radius: 10px;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.05);
+}
+
+/* ---------------- CARDS ---------------- */
+.card-admin,
+.card {
+    border-radius: 12px !important;
+    box-shadow: 0 3px 10px rgba(0,0,0,.05);
+}
+
+/* ---------------- TABLES ---------------- */
+.table {
+    background: #fff;
+    border-radius: 10px;
+}
+.table th {
+    background: #0066FF;
+    color: #fff;
+}
+
+/* ---------------- MODAL FIX ---------------- */
+.modal-dialog-scrollable .modal-body {
+    max-height: calc(100vh - 200px);
+    overflow-y: auto;
+}
+
+.modal-dialog {
+    margin-top: 50px;
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width: 991px) {
+    .sidebar {
+        width: 200px;
+    }
+    .main-content {
+        margin-left: 200px;
+    }
+}
+
+@media (max-width: 767px) {
+    html, body {
+        overflow: auto !important;
+    }
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+    .main-content {
+        margin-left: 0;
+        height: auto;
+    }
+}

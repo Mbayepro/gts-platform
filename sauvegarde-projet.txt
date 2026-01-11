@@ -1,0 +1,179 @@
+================================================================================
+PROJET: GTS - PLATEFORME ÉDUCATIVE EN LIGNE
+Date de création: <?php echo date('d/m/Y H:i:s'); ?>
+Date de refonte: <?php echo date('d/m/Y H:i:s'); ?>
+
+================================================================================
+DESCRIPTION DU PROJET
+================================================================================
+
+Site éducatif pour les élèves scientifiques du Sénégal (niveaux: Seconde, 
+Première et Terminale). Le site permet de vendre des cours en ligne pour 
+ces différents niveaux.
+
+Technologies utilisées:
+- PHP (simple, sans framework)
+- Bootstrap 5 pour le frontend
+- Design moderne, responsive et fluide
+- Ergonomie exceptionnelle
+
+================================================================================
+STRUCTURE DU PROJET
+================================================================================
+
+PAGES VISITEURS (créées):
+1. index.php - Page d'accueil avec présentation du site
+2. catalogue.php - Catalogue des cours avec filtres par niveau et matière
+3. cours-detail.php - Page de détail d'un cours individuel
+4. connexion.php - Page de connexion utilisateur
+5. inscription.php - Page d'inscription utilisateur
+6. apropos.php - Page À propos
+7. contact.php - Page de contact avec formulaire
+8. deconnexion.php - Script de déconnexion
+
+FICHIERS INCLUS:
+- config.php - Configuration de base du site
+- includes/header.php - En-tête commun avec navigation
+- includes/footer.php - Pied de page commun
+
+================================================================================
+FONCTIONNALITÉS IMPLÉMENTÉES
+================================================================================
+
+NAVIGATION:
+- Menu responsive avec Bootstrap
+- Navigation fixe en haut de page
+- Liens vers toutes les pages principales
+
+PAGE D'ACCUEIL:
+- Section hero avec call-to-action
+- Présentation des 3 niveaux (Seconde, Première, Terminale)
+- Présentation des matières (Maths, Physique, SVT, Informatique)
+- Section avantages
+- Section call-to-action finale
+
+CATALOGUE:
+- Affichage des cours en grille
+- Filtres par niveau (sidebar)
+- Filtres par matière (sidebar)
+- Cartes de cours avec image, prix, durée
+- Badges pour niveau et matière
+
+DÉTAIL COURS:
+- Image et informations complètes
+- Objectifs d'apprentissage
+- Contenu du cours (chapitres)
+- Prix et informations d'achat
+- Section avis (préparée pour future implémentation)
+
+AUTHENTIFICATION:
+- Formulaire de connexion
+- Formulaire d'inscription avec validation
+- Gestion de session (simulation)
+- Redirection après connexion
+
+PAGES INFORMATIVES:
+- À propos avec mission, vision, valeurs
+- Contact avec formulaire et informations
+
+================================================================================
+DESIGN ET ERGONOMIE - REFONTE ULTRA MODERNE
+================================================================================
+
+COULEURS (Refonte):
+- Couleur bleu principal: #0066FF
+- Couleur bleu foncé: #0052CC
+- Couleur bleu clair: #3399FF
+- Couleur jaune: #FFD700
+- Couleur jaune foncé: #FFC107
+- Couleur jaune clair: #FFEB3B
+- Palette bleu et jaune pour une identité moderne
+
+CARACTÉRISTIQUES DU DESIGN:
+- Animations sophistiquées (float, pulse, gradient, slideInUp)
+- Effets de particules flottantes
+- Dégradés animés en arrière-plan
+- Cards avec effets hover avancés
+- Transitions fluides et professionnelles
+- Design glassmorphism et moderne
+
+TYPOGRAPHIE:
+- Police: Poppins (Google Fonts)
+- Hiérarchie claire des titres
+- Espacement optimal
+
+COMPOSANTS:
+- Cards avec effet hover
+- Boutons avec transitions fluides
+- Navigation sticky
+- Design responsive (mobile-first)
+- Icônes Bootstrap Icons
+
+ANIMATIONS:
+- Transitions sur les boutons
+- Effet hover sur les cards
+- Transform sur les éléments interactifs
+
+================================================================================
+NIVEAUX ET MATIÈRES
+================================================================================
+
+NIVEAUX:
+- Seconde (badge vert)
+- Première (badge bleu)
+- Terminale (badge orange)
+
+MATIÈRES:
+- Mathématiques
+- Physique-Chimie
+- Sciences de la Vie et de la Terre (SVT)
+- Informatique
+
+================================================================================
+PROCHAINES ÉTAPES (À IMPLÉMENTER)
+================================================================================
+
+BASE DE DONNÉES:
+- Création de la structure MySQL
+- Tables: utilisateurs, cours, achats, avis
+- Connexion PDO
+
+FONCTIONNALITÉS UTILISATEUR:
+- Dashboard utilisateur
+- Gestion du profil
+- Historique des achats
+- Mes cours achetés
+
+PAIEMENT:
+- Intégration système de paiement
+- Gestion des transactions
+- Factures
+
+ADMINISTRATION:
+- Panel admin
+- Gestion des cours
+- Gestion des utilisateurs
+- Statistiques
+
+AUTRES:
+- Système d'avis et notes
+- Recherche avancée
+- Filtres supplémentaires
+- Email de confirmation
+- Récupération mot de passe
+
+================================================================================
+NOTES TECHNIQUES
+================================================================================
+
+- Toutes les variables et commentaires en français
+- Code optimisé et professionnel
+- Structure modulaire avec includes
+- Sécurité: préparation pour requêtes préparées
+- Responsive design avec Bootstrap 5
+- Accessibilité: labels, alt text, structure sémantique
+
+================================================================================
+FIN DU FICHIER
+================================================================================
+

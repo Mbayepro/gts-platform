@@ -1,0 +1,248 @@
+================================================================================
+PLAN DE CRÉATION DU PROJET GTS - PLATEFORME ÉDUCATIVE
+================================================================================
+Date: <?php echo date('d/m/Y H:i:s'); ?>
+
+================================================================================
+ÉTAPE 1: INSTALLATION DE L'ENVIRONNEMENT
+================================================================================
+
+1.1. Installer XAMPP (ou WAMP/MAMP)
+   - Télécharger depuis https://www.apachefriends.org/
+   - Installer dans C:\xampp (Windows)
+   - Démarrer Apache et MySQL depuis le panneau de contrôle XAMPP
+
+1.2. Vérifier l'installation
+   - Ouvrir http://localhost dans le navigateur
+   - Vérifier que phpMyAdmin est accessible (http://localhost/phpmyadmin)
+
+================================================================================
+ÉTAPE 2: CRÉATION DE LA BASE DE DONNÉES
+================================================================================
+
+2.1. Accéder à phpMyAdmin
+   - Ouvrir http://localhost/phpmyadmin
+   - Se connecter (par défaut: utilisateur "root", mot de passe vide)
+
+2.2. Importer le fichier SQL
+   - Cliquer sur l'onglet "Importer"
+   - Sélectionner le fichier "database.sql"
+   - Cliquer sur "Exécuter"
+   - Vérifier que la base "gts_platform" a été créée
+
+2.3. Vérifier les tables créées
+   - Tables attendues:
+     * utilisateurs
+     * cours
+     * chapitres
+     * objectifs_cours
+     * achats
+     * avis
+     * messages_contact
+     * statistiques
+
+2.4. Vérifier le compte admin
+   - Email: admin@gts.sn
+   - Mot de passe: Admin123!
+   - Vérifier dans la table "utilisateurs" que le compte existe
+
+================================================================================
+ÉTAPE 3: CONFIGURATION DU PROJET
+================================================================================
+
+3.1. Placer les fichiers dans le répertoire web
+   - Copier tous les fichiers dans C:\xampp\htdocs\gts\
+   - Structure attendue:
+     gts/
+     ├── config.php
+     ├── index.php
+     ├── catalogue.php
+     ├── connexion.php
+     ├── inscription.php
+     ├── includes/
+     │   ├── database.php
+     │   ├── header.php
+     │   └── footer.php
+     ├── admin/
+     │   └── dashboard.php
+     └── database.sql
+
+3.2. Vérifier la configuration de la base de données
+   - Ouvrir includes/database.php
+   - Vérifier les constantes:
+     * DB_HOST: 'localhost'
+     * DB_NAME: 'gts_platform'
+     * DB_USER: 'root'
+     * DB_PASS: '' (vide par défaut dans XAMPP)
+   - Modifier si nécessaire selon votre configuration
+
+================================================================================
+ÉTAPE 4: TEST DE L'INSTALLATION
+================================================================================
+
+4.1. Tester la connexion à la base de données
+   - Ouvrir http://localhost/gts/
+   - Vérifier qu'il n'y a pas d'erreur de connexion
+   - Si erreur, vérifier les paramètres dans includes/database.php
+
+4.2. Tester la connexion admin
+   - Aller sur http://localhost/gts/connexion.php
+   - Se connecter avec:
+     Email: admin@gts.sn
+     Mot de passe: Admin123!
+   - Vérifier la redirection vers admin/dashboard.php
+
+4.3. Vérifier les pages principales
+   - Page d'accueil: http://localhost/gts/
+   - Catalogue: http://localhost/gts/catalogue.php
+   - Connexion: http://localhost/gts/connexion.php
+   - Inscription: http://localhost/gts/inscription.php
+
+================================================================================
+ÉTAPE 5: CRÉATION D'UN COMPTE ÉLÈVE TEST
+================================================================================
+
+5.1. Via l'interface d'inscription
+   - Aller sur http://localhost/gts/inscription.php
+   - Remplir le formulaire avec des données de test
+   - Vérifier que le compte est créé en base de données
+
+5.2. Via phpMyAdmin (optionnel)
+   - Insérer manuellement un utilisateur dans la table "utilisateurs"
+   - Utiliser password_hash() pour hasher le mot de passe
+
+================================================================================
+ÉTAPE 6: FONCTIONNALITÉS À DÉVELOPPER
+================================================================================
+
+6.1. Pages Admin (à créer)
+   - admin/cours.php - Gestion des cours (CRUD)
+   - admin/utilisateurs.php - Gestion des utilisateurs
+   - admin/achats.php - Gestion des achats
+   - admin/avis.php - Modération des avis
+   - admin/messages.php - Gestion des messages de contact
+   - admin/statistiques.php - Statistiques détaillées
+   - admin/parametres.php - Paramètres du site
+
+6.2. Pages Utilisateur (à créer)
+   - dashboard.php - Dashboard élève
+   - mes-cours.php - Cours achetés par l'élève
+   - profil.php - Gestion du profil
+   - historique-achats.php - Historique des achats
+
+6.3. Fonctionnalités à implémenter
+   - Système de paiement (intégration Orange Money, Mobile Money, etc.)
+   - Upload d'images pour les cours
+   - Système de vidéos pour les cours
+   - Notifications par email
+   - Recherche avancée de cours
+   - Filtres multiples dans le catalogue
+   - Système de favoris
+   - Certificats de complétion
+
+================================================================================
+ÉTAPE 7: SÉCURITÉ
+================================================================================
+
+7.1. Mesures de sécurité à implémenter
+   - Protection CSRF sur tous les formulaires
+   - Validation et sanitization de toutes les entrées
+   - Protection contre les injections SQL (déjà fait avec PDO)
+   - Protection XSS (htmlspecialchars)
+   - Limitation des tentatives de connexion
+   - Hashage des mots de passe (déjà fait avec password_hash)
+   - HTTPS en production
+   - Sauvegarde régulière de la base de données
+
+7.2. Permissions de fichiers
+   - Vérifier les permissions des dossiers d'upload
+   - Protéger les fichiers sensibles (.htaccess)
+
+================================================================================
+ÉTAPE 8: OPTIMISATION
+================================================================================
+
+8.1. Performance
+   - Mise en cache des requêtes fréquentes
+   - Optimisation des images (compression)
+   - Minification CSS/JS
+   - CDN pour les ressources statiques
+
+8.2. SEO
+   - Meta tags sur toutes les pages
+   - URLs propres (mod_rewrite)
+   - Sitemap.xml
+   - Robots.txt
+
+================================================================================
+ÉTAPE 9: DÉPLOIEMENT EN PRODUCTION
+================================================================================
+
+9.1. Préparation
+   - Changer les paramètres de base de données
+   - Configurer les variables d'environnement
+   - Désactiver le mode debug
+   - Configurer les emails
+
+9.2. Serveur
+   - Acheter un hébergement web
+   - Configurer le domaine
+   - Uploader les fichiers via FTP
+   - Importer la base de données
+   - Configurer SSL/HTTPS
+
+================================================================================
+COMPTE ADMIN PAR DÉFAUT
+================================================================================
+
+Email: admin@gts.sn
+Mot de passe: Admin123!
+
+⚠️ IMPORTANT: Changer ce mot de passe après la première connexion !
+
+================================================================================
+STRUCTURE DE LA BASE DE DONNÉES
+================================================================================
+
+Tables principales:
+1. utilisateurs - Gestion des utilisateurs (élèves et admins)
+2. cours - Catalogue des cours
+3. chapitres - Chapitres de chaque cours
+4. objectifs_cours - Objectifs d'apprentissage
+5. achats - Historique des achats
+6. avis - Avis et notes des élèves
+7. messages_contact - Messages du formulaire de contact
+8. statistiques - Statistiques quotidiennes
+
+Relations:
+- cours -> chapitres (1-n)
+- cours -> objectifs_cours (1-n)
+- utilisateurs -> achats (1-n)
+- cours -> achats (1-n)
+- utilisateurs -> avis (1-n)
+- cours -> avis (1-n)
+
+================================================================================
+NOTES IMPORTANTES
+================================================================================
+
+- Tous les mots de passe doivent être hashés avec password_hash()
+- Utiliser PDO avec requêtes préparées pour la sécurité
+- Valider toutes les entrées utilisateur
+- Utiliser htmlspecialchars() pour l'affichage
+- Les images des cours utilisent des URLs Unsplash (à remplacer par upload)
+- Le système de paiement n'est pas encore implémenté
+
+================================================================================
+SUPPORT ET MAINTENANCE
+================================================================================
+
+- Sauvegarder régulièrement la base de données
+- Surveiller les logs d'erreurs PHP
+- Mettre à jour les dépendances
+- Tester régulièrement les fonctionnalités
+
+================================================================================
+FIN DU PLAN
+================================================================================
+
